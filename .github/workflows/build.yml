@@ -10,13 +10,15 @@ jobs:
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: 21
+          java-version: 25
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: current
       - name: Unzip and build
         run: |
           unzip -q *.zip -d project
-          cd "$(dirname "$(find project -name gradlew | head -1)")"
-          chmod +x gradlew
-          ./gradlew build
+          cd project/slashh-fabric
+          gradle build --no-daemon
           mkdir -p "$GITHUB_WORKSPACE/out"
           cp build/libs/*.jar "$GITHUB_WORKSPACE/out/"
       - uses: actions/upload-artifact@v4
